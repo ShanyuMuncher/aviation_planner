@@ -95,3 +95,10 @@ h3 { font-size: 16px; font-weight: 650; }
 .weather-report { margin-top: 24px; border-top: 1px solid #e3eaef; padding-top: 20px; }
 .weather-message { margin-top: 12px; color: #647987; font-size: 13px; line-height: 1.6; }
 .weather-report .metar-report { margin-bottom: 0; font-size: 13px; }
+.weather-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.weather-layout .weather-card { max-width: none; min-width: 0; }
+.weather-resources { display: grid; gap: 20px; min-width: 0; }
+.resource-card .card-heading { flex-wrap: wrap; }
+.resource-card > p { margin: 14px 0 20px; color: #647987; font-size: 14px; line-height: 1.6; }
+.resource-card a { display: inline-block; color: #08775d; font-size: 14px; font-weight: 600; text-underline-offset: 4px; }
+@media (max-width: 850px) { .weather-layout { grid-template-columns: 1fr; } }

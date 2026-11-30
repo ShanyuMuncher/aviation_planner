@@ -2,7 +2,7 @@
 // Replace the entire profile with verified, aircraft-specific data before use.
 export const DEMO = {
   emptyWeight: 2100, emptyArm: 140, fuelArm: 150, fuelDensity: 6,
-  maxWeight: 3200, maxFuel: 60,
+  maxWeight: 3200, maxFuel: 56,
   stations: [
     { key: 'pilot', label: 'Pilot', detail: 'Front left', arm: 140, max: 350 },
     { key: 'copilot', label: 'Front passenger', detail: 'Front right', arm: 140, max: 350 },
@@ -13,7 +13,9 @@ export const DEMO = {
   envelope: [[138, 2100], [150, 2100], [150, 3200], [143, 3200], [138, 2600]],
 }
 
-export const INITIAL = { pilot: 180, copilot: 150, rearLeft: 0, rearRight: 0, baggage: 30, fuel: 40, burn: 15 }
+export const FUEL_MINIMUMS = { taxi: 3, reserve: 10.1 }
+
+export const INITIAL = { pilot: 180, copilot: 150, rearLeft: 0, rearRight: 0, baggage: 30, fuel: 40, taxi: 3, enroute: 15, reserve: 10.1 }
 
 // Includes points on the boundary, without rounding calculated values.
 export function inEnvelope(cg, weight, polygon = DEMO.envelope) {
@@ -28,16 +30,22 @@ export function inEnvelope(cg, weight, polygon = DEMO.envelope) {
 }
 
 export function calculate(values) {
-  const limits = Object.fromEntries([...DEMO.stations.map(s => [s.key, s.max]), ['fuel', DEMO.maxFuel], ['burn', DEMO.maxFuel]])
+  const limits = Object.fromEntries([...DEMO.stations.map(s => [s.key, s.max]), ['fuel', DEMO.maxFuel], ['taxi', DEMO.maxFuel], ['enroute', DEMO.maxFuel], ['reserve', DEMO.maxFuel]])
   const data = {}
   for (const [key, max] of Object.entries(limits)) {
     const raw = values[key]
-    if (raw === '' || raw === null || raw === undefined || !Number.isFinite(Number(raw)) || Number(raw) < 0 || Number(raw) > max) {
-      return { error: `Enter a value from 0 to ${max} for ${key}.` }
+    const min = FUEL_MINIMUMS[key] ?? 0
+    if (raw === '' || raw === null || raw === undefined || !Number.isFinite(Number(raw)) || Number(raw) < min || Number(raw) > max) {
+      return { error: `Enter a value from ${min} to ${max} for ${key}.` }
     }
     data[key] = Number(raw)
   }
-  if (data.burn > data.fuel) return { error: 'Planned fuel burn cannot exceed departure fuel.' }
+  const required = data.taxi + data.enroute + data.reserve
+  const margin = data.fuel - required
+  const takeoffFuel = data.fuel - data.taxi
+  const remaining = takeoffFuel - data.enroute
+  if (remaining < 0) return { error: 'Taxi and enroute burn exceed fuel onboard. Increase fuel or revise the plan.', required, margin }
+
   const payload = DEMO.stations.reduce((sum, s) => sum + data[s.key], 0)
   const dryWeight = DEMO.emptyWeight + payload
   const dryMoment = DEMO.emptyWeight * DEMO.emptyArm + DEMO.stations.reduce((sum, s) => sum + data[s.key] * s.arm, 0)
@@ -47,5 +55,5 @@ export function calculate(values) {
     const cg = moment / weight
     return { weight, moment, cg, inside: inEnvelope(cg, weight) && weight <= DEMO.maxWeight }
   }
-  return { departure: point(data.fuel), landing: point(data.fuel - data.burn), payload, remaining: data.fuel - data.burn }
+  return { ramp: point(data.fuel), departure: point(takeoffFuel), landing: point(remaining), payload, remaining, required, margin, takeoffFuel }
 }

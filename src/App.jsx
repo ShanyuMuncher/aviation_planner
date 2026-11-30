@@ -36,7 +36,7 @@ function WeatherReport({type, airport, report, loading}) {
                     : report.text ? <pre className="metar-report">{report.text}</pre>
                         : <p className="weather-message">{type === 'taf'
                             ? 'No TAF available for ' + airport + '. Not all airports issue a TAF.'
-                            : 'No recent METAR available for ' + airport + '.'}</p>}
+                            : 'No METAR available for ' + airport + '.'}</p>}
         </section>
     )
 }
@@ -85,6 +85,8 @@ export default function App() {
             <button aria-pressed={tab === 'weather'} className={tab === 'weather' ? 'active' : ''}
                     onClick={() => setTab('weather')}>Airport weather
             </button>
+            <button aria-pressed={tab === 'info'} className={tab === 'info' ? 'active' : ''}
+                    onClick={() => setTab('info')}>Info</button>
         </nav>
         <main className="page-content">
             <div hidden={tab !== 'balance'}><WeightBalance/></div>
@@ -93,6 +95,7 @@ export default function App() {
                     <div><p className="eyebrow">AIRPORT CONDITIONS</p><h2 id="weather-title">Airport weather</h2><p>Look
                         up the latest available METAR and TAF.</p></div>
                 </div>
+                <div className="weather-layout">
                 <div className="card weather-card">
                     <form onSubmit={handleSubmit}><label htmlFor="airport">Airport ICAO code</label>
                         <div className="weather-search"><input id="airport" value={airport}
@@ -110,6 +113,27 @@ export default function App() {
                         </>}
                     </div>
                     <p className="footnote">Source: NOAA Aviation Weather Center. Report times are in UTC.</p></div>
+                <aside className="weather-resources" aria-label="Weather resources">
+                <section className="card weather-card resource-card" aria-labelledby="gfa-title">
+                    <div className="card-heading"><h3 id="gfa-title">Graphical area forecasts</h3><span className="small-tag">NAV CANADA</span></div>
+                    <p>View regional clouds and weather, icing, turbulence, and freezing-level charts.</p>
+                    <a href="https://plan.navcanada.ca/gfa/" target="_blank" rel="noopener noreferrer">Open GFA charts (new tab)</a>
+                </section>
+                <section className="card weather-card resource-card" aria-labelledby="windy-title">
+                    <div className="card-heading"><h3 id="windy-title">Windy</h3><span className="small-tag">WEATHER MAP</span></div>
+                    <p>Explore wind, clouds, and weather on an interactive map.</p>
+                    <a href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">Open Windy (new tab)</a>
+                </section>
+                </aside>
+                </div>
+            </section>
+            <section hidden={tab !== 'info'} aria-labelledby="info-title">
+                <div className="section-heading"><div><p className="eyebrow">FLIGHT RESOURCES</p><h2 id="info-title">Info</h2><p>Official resources for your flight planning.</p></div></div>
+                <section className="card weather-card" aria-labelledby="notam-title">
+                    <div className="card-heading"><h3 id="notam-title">NOTAMs</h3><span className="small-tag">NAV CANADA</span></div>
+                    <p>Search airport and route notices using NC-SPACES.</p>
+                    <a href="https://spaces.navcanada.ca/workspace/notam" target="_blank" rel="noopener noreferrer">Open NOTAM search (new tab)</a>
+                </section>
             </section>
         </main>
         <footer className="page-footer">AVIATION PLANNER<span>Learning prototype · verify aircraft data before operational use</span>
