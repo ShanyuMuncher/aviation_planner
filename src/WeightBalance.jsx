@@ -85,7 +85,7 @@ export default function WeightBalance() {
                 <p className="group-label fuel-heading">FUEL PLAN</p>
                 <LoadingInput name="fuel" label="Fuel onboard" detail="Before start and taxi · max 56 US gal" value={values.fuel}
                               max={DEMO.maxFuel} unit="gal" onChange={update}/>
-                <LoadingInput name="taxi" min={FUEL_MINIMUMS.taxi} step={0.1} label="Taxi fuel" detail="Start, taxi and run-up · minimum 3 gal" value={values.taxi}
+                <LoadingInput name="taxi" min={FUEL_MINIMUMS.taxi} step={0.1} label="Taxi fuel" detail="Start, taxi and run-up · minimum 2 gal" value={values.taxi}
                               max={DEMO.maxFuel} unit="gal" onChange={update}/>
                 <LoadingInput name="enroute" label="Estimated enroute burn" detail="Takeoff to landing, including climb and descent"
                               value={values.enroute} max={DEMO.maxFuel} unit="gal" onChange={update}/>

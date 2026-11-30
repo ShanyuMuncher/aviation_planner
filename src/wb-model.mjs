@@ -13,7 +13,7 @@ export const DEMO = {
   envelope: [[138, 2100], [150, 2100], [150, 3200], [143, 3200], [138, 2600]],
 }
 
-export const FUEL_MINIMUMS = { taxi: 3, reserve: 10.1 }
+export const FUEL_MINIMUMS = { taxi: 2, reserve: 10.1 }
 
 export const INITIAL = { pilot: 180, copilot: 150, rearLeft: 0, rearRight: 0, baggage: 30, fuel: 40, taxi: 3, enroute: 15, reserve: 10.1 }
 
