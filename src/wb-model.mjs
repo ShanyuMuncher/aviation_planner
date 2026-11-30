@@ -28,7 +28,7 @@ export function inEnvelope(cg, weight, polygon = DEMO.envelope) {
   }
   return inside
 }
-
+//
 export function calculate(values) {
   const limits = Object.fromEntries([...DEMO.stations.map(s => [s.key, s.max]), ['fuel', DEMO.maxFuel], ['taxi', DEMO.maxFuel], ['enroute', DEMO.maxFuel], ['reserve', DEMO.maxFuel]])
   const data = {}
