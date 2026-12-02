@@ -13,6 +13,7 @@ export default defineConfig({
           'User-Agent': 'aviation-planner/0.1 (local learning project)',
         },
         proxyTimeout: 15000,
+        //
       },
     },
   },
