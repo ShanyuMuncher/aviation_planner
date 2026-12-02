@@ -8,14 +8,14 @@ export const DEMO = {
     { key: 'copilot', label: 'Front passenger', detail: 'Front right', arm: 140, max: 350 },
     { key: 'rearLeft', label: 'Rear left', detail: 'Rear passenger', arm: 170, max: 350 },
     { key: 'rearRight', label: 'Rear right', detail: 'Rear passenger', arm: 170, max: 350 },
-    { key: 'baggage', label: 'Baggage', detail: 'Rear compartment', arm: 195, max: 150 },
+    { key: 'baggage', label: 'Baggage', detail: 'Rear compartment', arm: 195, max: 130 },
   ],
   envelope: [[138, 2100], [150, 2100], [150, 3200], [143, 3200], [138, 2600]],
 }
 
 export const FUEL_MINIMUMS = { taxi: 2, reserve: 10.1 }
 
-export const INITIAL = { pilot: 180, copilot: 150, rearLeft: 0, rearRight: 0, baggage: 30, fuel: 40, taxi: 2, enroute: 15, reserve: 10.1 }
+export const INITIAL = { pilot: 180, copilot: 180, rearLeft: 0, rearRight: 20, baggage: 20, fuel: 40, taxi: 2, enroute: 15, reserve: 10.1 }
 
 // Includes points on the boundary, without rounding calculated values.
 export function inEnvelope(cg, weight, polygon = DEMO.envelope) {
