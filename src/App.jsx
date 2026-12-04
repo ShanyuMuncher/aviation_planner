@@ -83,10 +83,10 @@ export default function App() {
                     onClick={() => setTab('balance')}>Weight & balance
             </button>
             <button aria-pressed={tab === 'weather'} className={tab === 'weather' ? 'active' : ''}
-                    onClick={() => setTab('weather')}>Airport weather
+                    onClick={() => setTab('weather')}>Airport weather and Info
             </button>
-            <button aria-pressed={tab === 'info'} className={tab === 'info' ? 'active' : ''}
-                    onClick={() => setTab('info')}>Info</button>
+            <button aria-pressed={tab === 'performance'} className={tab === 'performance' ? 'active' : ''}
+                    onClick={() => setTab('performance')}>Performance</button>
         </nav>
         <main className="page-content">
             <div hidden={tab !== 'balance'}><WeightBalance/></div>
@@ -113,7 +113,7 @@ export default function App() {
                         </>}
                     </div>
                     <p className="footnote">Source: NOAA Aviation Weather Center. Report times are in UTC.</p></div>
-                <aside className="weather-resources" aria-label="Weather resources">
+                <aside className="weather-resources" aria-label="Weather and flight information resources">
                 <section className="card weather-card resource-card" aria-labelledby="gfa-title">
                     <div className="card-heading"><h3 id="gfa-title">Graphical area forecasts</h3><span className="small-tag">NAV CANADA</span></div>
                     <p>View regional clouds and weather, icing, turbulence, and freezing-level charts.</p>
@@ -124,16 +124,13 @@ export default function App() {
                     <p>Explore wind, clouds, and weather on an interactive map.</p>
                     <a href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">Open Windy (new tab)</a>
                 </section>
-                </aside>
-                </div>
-            </section>
-            <section hidden={tab !== 'info'} aria-labelledby="info-title">
-                <div className="section-heading"><div><p className="eyebrow">FLIGHT RESOURCES</p><h2 id="info-title">Info</h2><p>Official resources for your flight planning.</p></div></div>
-                <section className="card weather-card" aria-labelledby="notam-title">
+                <section className="card weather-card resource-card" aria-labelledby="notam-title">
                     <div className="card-heading"><h3 id="notam-title">NOTAMs</h3><span className="small-tag">NAV CANADA</span></div>
                     <p>Search airport and route notices using NC-SPACES.</p>
                     <a href="https://spaces.navcanada.ca/workspace/notam" target="_blank" rel="noopener noreferrer">Open NOTAM search (new tab)</a>
                 </section>
+                </aside>
+                </div>
             </section>
         </main>
         <footer className="page-footer">AVIATION PLANNER<span>Learning prototype · verify aircraft data before operational use</span>
